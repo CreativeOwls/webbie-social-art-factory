@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#181917">
+  <title>Webbie Art Factory — The Endless Gallery</title>
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button class="brand" data-page="lobby" aria-label="Webbie Art Factory lobby">
+      <img class="official-mark" src="__MARK__" alt=""><span class="brand-name">Webbie Social</span><small class="product-name">Art Factory</small>
+    </button>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-page="lobby"><i data-icon="lobby"></i> Lobby</button>
+      <button class="nav-item" data-page="collection"><i data-icon="frames"></i> Collection</button>
+      <button class="nav-item" data-page="avatar"><i data-icon="user"></i> Avatar studio</button>
+    </nav>
+    <div class="header-actions">
+      <button class="sound-control" data-action="sound" title="Toggle sound" aria-pressed="false"><i data-icon="soundOff"></i><span>Sound off</span></button>
+      <span class="top-separator"></span>
+      <button class="profile" data-page="avatar" aria-label="Customize your avatar"><canvas id="profile-canvas" width="80" height="80"></canvas></button>
+    </div>
+  </header>
+  <main>
+    <section id="lobby" data-screen>
+      <div class="hero" id="hero">
+        <div class="hero-image"></div><div class="hero-shade"></div><div class="dust" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow hero-kicker"><span class="tiny-line"></span>WEBBIE SOCIAL  /  ART FACTORY</p>
+            <h1 id="hero-title">The Endless<br><em>Gallery<span>.</span></em></h1>
+            <p class="hero-description" id="hero-description">Wander a living gallery of original art. Discover new works, collect your favorites, and make the walls your own.</p>
+            <div class="hero-actions"><button class="button orange" data-enter><i data-icon="play"></i><span id="enter-label">Enter gallery</span></button><button class="button glass" data-action="help"><i data-icon="controls"></i> How to play</button></div>
+          </div>
+        </div>
+        <div class="hero-location"><i data-icon="location"></i><span>WEST HALL</span></div>
+      </div>
+      <div class="lobby-content page-width">
+        <div class="venue-bar"><label>Venue <select id="venue-select"><option value="gallery">West Hall</option><option value="factory">The Foundry</option><option value="glasshouse">Glasshouse</option></select></label><button class="secondary session-btn" data-action="session">Solo session</button></div><div class="lobby-grid">
+          <section class="mode-area" aria-labelledby="mode-heading">
+            <div class="section-title"><span class="section-mark"></span><h2 id="mode-heading">Game modes</h2></div>
+            <div class="mode-grid" role="group" aria-label="Select a game mode">
+              <button class="mode-card selected walk-card" data-mode="walk" aria-pressed="true">
+                <span class="mode-illustration"></span><span class="mode-vignette"></span>
+                <span class="mode-top"><span class="mode-icon"><i data-icon="steps"></i></span><span class="mode-state"></span></span>
+                <span class="mode-text"><strong>Endless Walk</strong><span>Explore the gallery at your pace.</span></span>
+              </button>
+              <button class="mode-card curate-card" data-mode="curate" aria-pressed="false">
+                <span class="mode-illustration"></span><span class="mode-vignette"></span>
+                <span class="mode-top"><span class="mode-icon"><i data-icon="hang"></i></span><span class="mode-state"></span></span>
+                <span class="mode-text"><strong>Curator Studio</strong><span>Pick a piece. Give it a wall.</span></span>
+              </button>
+            </div>
+          </section>
+          <section class="progress-area" aria-labelledby="progress-heading">
+            <div class="section-title"><span class="section-mark"></span><h2 id="progress-heading">Your progress</h2></div>
+            <div class="progress-box">
+              <div class="stats">
+                <div><i data-icon="route"></i><b id="distance-stat">0<span> m</span></b><small>Walked</small></div>
+                <div><i data-icon="eye"></i><b id="seen-stat">0</b><small>Discovered</small></div>
+                <div><i data-icon="hang"></i><b id="hung-stat">0</b><small>Hung</small></div>
+              </div>
+              <div class="milestone"><div><span><i data-icon="flag"></i> Next milestone</span><b id="next-goal">100 m</b></div><progress id="milestone-progress" max="100" value="0" aria-label="Distance to next milestone"></progress></div>
+            </div>
+          </section>
+        </div>
+        <section class="shelf"><div class="section-title"><span class="section-mark"></span><h2>On the walls</h2><button class="text-button" data-page="collection">View collection <i data-icon="arrow"></i></button></div><div id="shelf-cards" class="art-grid"></div></section>
+      </div>
+    </section>
+    <section id="collection" class="subpage page-width" data-screen hidden>
+      <button class="backlink" data-page="lobby"><i data-icon="left"></i> Lobby</button>
+      <div class="page-heading"><div><p class="eyebrow"><span class="tiny-line"></span>THE FACTORY ARCHIVE</p><h1>Art <em>collection.</em></h1></div><span class="counter-label" id="collection-count"></span></div>
+      <div class="collection-tools"><div class="filter-group" role="group" aria-label="Filter collection"><button data-filter="all" aria-pressed="true">All works</button><button data-filter="seen">Discovered</button><button data-filter="saved">Saved</button></div><label class="search-field"><i data-icon="search"></i><input id="search" type="search" placeholder="Search artwork" aria-label="Search artwork"></label></div>
+      <button class="button secondary import-btn" data-action="import">＋ Import your artwork</button><input id="art-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><div id="collection-cards" class="art-grid"></div>
+    </section>
+    <section id="avatar" class="subpage page-width" data-screen hidden>
+      <button class="backlink" data-page="lobby"><i data-icon="left"></i> Lobby</button>
+      <div class="page-heading"><div><p class="eyebrow"><span class="tiny-line"></span>YOUR CHARACTER</p><h1>Avatar <em>studio.</em></h1></div></div>
+      <div class="avatar-layout"><div class="avatar-stage" id="avatar-stage"><div class="avatar-tools"><button data-action="rotate-left" aria-label="Rotate left"><i data-icon="rotateL"></i></button><span>Rotate</span><button data-action="rotate-right" aria-label="Rotate right"><i data-icon="rotateR"></i></button></div></div><div class="avatar-panel"><h2>Appearance</h2><div id="look-fields"></div><button class="button orange" data-page="lobby">Done <i data-icon="check"></i></button></div></div>
+    </section>
+    <section id="play" data-screen hidden aria-label="Gallery game">
+      <div id="game-stage"></div>
+      <div class="hud-top"><div class="hud-mode"><span class="live-dot"></span><span id="hud-mode">ENDLESS WALK</span><span class="hud-divider"></span><strong id="hud-distance">0 m</strong></div><div class="hud-tools"><button data-action="sound" aria-label="Toggle sound"><i data-icon="soundOff"></i></button><button data-action="camera" title="Change camera (C)" aria-label="Change camera"><i data-icon="camera"></i></button><button data-action="pause" title="Pause (Esc)" aria-label="Pause"><i data-icon="pause"></i></button></div></div>
+      <div class="hud-hint" id="game-hint"></div>
+      <div class="game-bottom"><div class="hud-help"><span><kbd>W A S D</kbd> Move</span><span>Drag to look</span><button data-action="help" aria-label="Game controls"><i data-icon="question"></i></button></div><div class="play-actions"><button id="auto-btn" data-action="auto"><i data-icon="steps"></i><span>Auto-walk</span></button><button id="rack-btn" data-action="rack" hidden><i data-icon="frames"></i> Art rack</button><button id="interact-btn" class="interact-button" data-action="interact"><kbd>E</kbd><span id="interact-label">View artwork</span></button></div></div>
+      <div class="dpad" aria-label="Movement"><button data-hold="forward" aria-label="Move forward">↑</button><button data-hold="left" aria-label="Move left">←</button><button data-hold="back" aria-label="Move back">↓</button><button data-hold="right" aria-label="Move right">→</button></div>
+    </section>
+  </main>
+  <canvas id="world-canvas" aria-label="Interactive 3D gallery" hidden></canvas>
+  <dialog id="dialog"><div class="dialog-shell"><button class="close-dialog" data-action="close" aria-label="Close"><i data-icon="close"></i></button><div id="dialog-content"></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>Enable JavaScript to enter the Webbie Art Factory.</noscript>
+  <script>/*__GAME__*/</script>
+</body>
+</html>
+
+
